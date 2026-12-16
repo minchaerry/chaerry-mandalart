@@ -6,7 +6,7 @@
   const STORAGE_KEY = 'chaerry-mandalart-v1';
   const APP_TITLE = '채리 2027 만다라트';
   const APP_SUB = 'Chaerry 2027 Mandalart';
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
 
   /* 3×3 안에서 가운데를 뺀 8칸의 위치 (행, 열) */
   const POS = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1], [2, 2]];
@@ -15,8 +15,15 @@
 
   const MASCOTS = { cherry: '체리', dog: '강아지', cat: '고양이', rabbit: '토끼' };
   const MASCOT_IDS = Object.keys(MASCOTS);
-  const THEMES = { pink: '화이트 핑크', lavender: '크림 라벤더', mint: '민트 화이트' };
+  const THEMES = { pink: '화이트 핑크', green: '화이트 그린', purple: '화이트 퍼플' };
   const THEME_IDS = Object.keys(THEMES);
+  /* 이전 버전에서 쓰던 테마 이름은 새 이름으로 옮겨요 */
+  const THEME_ALIAS = { mint: 'green', lavender: 'purple' };
+  const THEME_SWATCH = {
+    pink: 'linear-gradient(135deg,#FFFFFF,#FFD9E6)',
+    green: 'linear-gradient(135deg,#FFFFFF,#C6EEE1)',
+    purple: 'linear-gradient(135deg,#FFFFFF,#DDD0FA)'
+  };
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -128,6 +135,7 @@
     const prof = saved.profile || {};
     if (MASCOTS[prof.mascot]) s.profile.mascot = prof.mascot;
     if (THEMES[prof.theme]) s.profile.theme = prof.theme;
+    else if (THEME_ALIAS[prof.theme]) s.profile.theme = THEME_ALIAS[prof.theme];
     if (typeof saved.template === 'string') s.template = saved.template;
     const bd = saved.board;
     if (bd && typeof bd === 'object') {
@@ -178,10 +186,19 @@
 
   function applyTheme() {
     const t = state.profile.theme;
-    if (t === 'lavender' || t === 'mint') document.documentElement.setAttribute('data-theme', t);
+    if (t === 'green' || t === 'purple') document.documentElement.setAttribute('data-theme', t);
     else document.documentElement.removeAttribute('data-theme');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', t === 'lavender' ? '#FDFBF7' : t === 'mint' ? '#F8FCFB' : '#FAFAFC');
+    if (meta) meta.setAttribute('content', '#FAFAFC');
+  }
+
+  /* 현재 테마의 포인트 컬러(--acc-b)를 rgba 문자열로 돌려줘요 */
+  function accentRgba(alpha) {
+    const hex = getComputedStyle(document.documentElement).getPropertyValue('--acc-b').trim();
+    const m = /^#([0-9a-f]{6})$/i.exec(hex);
+    if (!m) return `rgba(238,74,130,${alpha})`;
+    const n = parseInt(m[1], 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
   }
 
   /* ---------------- progress ---------------- */
@@ -444,7 +461,7 @@
         </div>
         ${isRoot ? '' : `
         <div class="switch-row ${cell.d ? 'is-on' : ''}" id="edDone" role="switch" tabindex="0" aria-checked="${cell.d ? 'true' : 'false'}">
-          <div><b>달성 완료</b><span>체크하면 보드에 핑크로 표시돼요</span></div>
+          <div><b>달성 완료</b><span>체크하면 보드에 강조색으로 표시돼요</span></div>
           <span class="switch" aria-hidden="true"></span>
         </div>`}
         <div class="btn-row">
@@ -562,19 +579,19 @@
       cellBg: '#FFFFFF', cellLine: '#F1EAF3', doneBg: '#FFF2F7', doneLine: '#F6C2D5', doneInk: '#B3306A',
       themeBg: '#FFE3ED', themeLine: '#F8CFDE', themeInk: '#B02A62', rootText: '#FFFFFF'
     },
-    lavender: {
-      bg1: '#FFFDF8', bg2: '#F5EFFF', glow: 'rgba(200,178,244,.52)', dot: 'rgba(178,158,208,.20)',
-      accA: '#C6B2F4', accB: '#9B7BE6', accInk: '#6A4CA8', accSoft: '#F0E8FF',
+    green: {
+      bg1: '#FDFFFE', bg2: '#E9F8F3', glow: 'rgba(170,231,215,.55)', dot: 'rgba(140,200,185,.20)',
+      accA: '#52C7AB', accB: '#1E9C80', accInk: '#146E5B', accSoft: '#E8FAF4',
       ink: '#222024', muted: '#8A8590', muted2: '#ABA6B1',
-      cellBg: '#FFFFFF', cellLine: '#F1EAF9', doneBg: '#F8F4FF', doneLine: '#DDCEF8', doneInk: '#6A4CA8',
-      themeBg: '#EDE3FE', themeLine: '#DFD2FA', themeInk: '#5E4099', rootText: '#FFFFFF'
+      cellBg: '#FFFFFF', cellLine: '#E8F2EE', doneBg: '#EFFCF7', doneLine: '#BCE8DA', doneInk: '#146E5B',
+      themeBg: '#DDF5EC', themeLine: '#C2EBDD', themeInk: '#176C5A', rootText: '#FFFFFF'
     },
-    mint: {
-      bg1: '#FDFFFE', bg2: '#EAF8F4', glow: 'rgba(178,232,219,.55)', dot: 'rgba(150,200,188,.22)',
-      accA: '#6FD3BA', accB: '#2FA98B', accInk: '#1E7A64', accSoft: '#ECFAF5',
+    purple: {
+      bg1: '#FEFDFF', bg2: '#EFE9FC', glow: 'rgba(198,181,244,.55)', dot: 'rgba(168,150,208,.20)',
+      accA: '#AF95F1', accB: '#8A67E1', accInk: '#5D3DB1', accSoft: '#F1E9FF',
       ink: '#222024', muted: '#8A8590', muted2: '#ABA6B1',
-      cellBg: '#FFFFFF', cellLine: '#E9F4F0', doneBg: '#F2FCF8', doneLine: '#BFEBDD', doneInk: '#1E7A64',
-      themeBg: '#DDF5EC', themeLine: '#C2EBDD', themeInk: '#196B58', rootText: '#FFFFFF'
+      cellBg: '#FFFFFF', cellLine: '#EEE8F7', doneBg: '#F7F3FF', doneLine: '#D8C9F6', doneInk: '#5D3DB1',
+      themeBg: '#EDE4FE', themeLine: '#DCCFFA', themeInk: '#56379F', rootText: '#FFFFFF'
     }
   };
   const palette = () => PALETTES[state.profile.theme] || PALETTES.pink;
@@ -1015,7 +1032,7 @@
         <div class="theme-pick" id="themePick">
           ${THEME_IDS.map((id) => `
             <button type="button" class="th-pick ${state.profile.theme === id ? 'is-on' : ''}" data-theme-pick="${id}">
-              <span class="sw" style="background:${id === 'pink' ? 'linear-gradient(135deg,#FFFFFF,#FFD9E6)' : id === 'lavender' ? 'linear-gradient(135deg,#FFFDF8,#E4D6FA)' : 'linear-gradient(135deg,#FFFFFF,#CCF0E5)'}"></span>
+              <span class="sw" style="background:${THEME_SWATCH[id] || THEME_SWATCH.pink}"></span>
               <span>${THEMES[id]}</span>
             </button>`).join('')}
         </div>
@@ -1182,7 +1199,7 @@
         const target = el.focusGrid.querySelector(`.cell[data-kind="task"][data-idx="${idx}"]`);
         if (target && target.animate) {
           target.animate(
-            [{ boxShadow: '0 0 0 0 rgba(238,74,130,.34)' }, { boxShadow: '0 0 0 7px rgba(238,74,130,0)' }],
+            [{ boxShadow: `0 0 0 0 ${accentRgba(.34)}` }, { boxShadow: `0 0 0 7px ${accentRgba(0)}` }],
             { duration: 760, easing: 'ease-out' }
           );
         }

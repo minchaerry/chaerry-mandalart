@@ -55,57 +55,57 @@
   --font:'SUITE',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
 }
 
-/* 크림 라벤더 */
-:root[data-theme="lavender"]{
-  --bg:#FDFBF7;
-  --bg-2:#F7F2EA;
-  --card:#FFFEFB;
-  --card-2:#FFFDF8;
-  --soft:#F7F2FF;
-  --soft-2:#FCFAF4;
-  --track:#F1EBE1;
-  --line:#EFE8DD;
-  --line-2:#F4EEE4;
-  --acc-a:#C6B2F4;
-  --acc-b:#9B7BE6;
-  --acc-strong:#8E6BDE;
-  --acc-ink:#6A4CA8;
-  --acc-soft:#F4EEFF;
-  --acc-line:#DDCEF8;
-  --acc-tint:#F8F4FF;
-  --acc-ink-2:#7A63A6;
-  --glow:rgba(226,214,246,.5);
-  --glow-2:rgba(246,238,255,.6);
-  --dot:rgba(178,158,208,.18);
-  --cell:#FFFFFF;
-  --cell-line:#F1EAF9;
-  --cell-empty:#FDFBF6;
-}
-/* 민트 화이트 */
-:root[data-theme="mint"]{
-  --bg:#F8FCFB;
-  --bg-2:#EDF6F3;
+/* 화이트 그린 — white base, mint/sage green accent */
+:root[data-theme="green"]{
+  --bg:#FAFAFC;
+  --bg-2:#F1F6F4;
   --card:#FFFFFF;
   --card-2:#FDFFFE;
-  --soft:#EFFBF7;
-  --soft-2:#FAFEFC;
-  --track:#EAF4F1;
-  --line:#E6F1ED;
-  --line-2:#EDF6F3;
-  --acc-a:#6FD3BA;
-  --acc-b:#2FA98B;
-  --acc-strong:#2E9C81;
-  --acc-ink:#1E7A64;
-  --acc-soft:#ECFAF5;
-  --acc-line:#BFEBDD;
-  --acc-tint:#F2FCF8;
-  --acc-ink-2:#4E8F7E;
-  --glow:rgba(190,236,226,.46);
-  --glow-2:rgba(230,250,245,.6);
-  --dot:rgba(150,200,188,.2);
+  --soft:#F0FAF6;
+  --soft-2:#F9FCFB;
+  --track:#EEF4F1;
+  --line:#E5EFEC;
+  --line-2:#ECF4F1;
+  --acc-a:#52C7AB;
+  --acc-b:#1E9C80;
+  --acc-strong:#1B9278;
+  --acc-ink:#146E5B;
+  --acc-soft:#EAFAF4;
+  --acc-line:#BCE8DA;
+  --acc-tint:#EFFCF7;
+  --acc-ink-2:#3B8C77;
+  --glow:rgba(176,231,218,.42);
+  --glow-2:rgba(228,249,243,.55);
+  --dot:rgba(140,200,185,.18);
   --cell:#FFFFFF;
-  --cell-line:#E9F4F0;
-  --cell-empty:#FBFEFD;
+  --cell-line:#E8F2EE;
+  --cell-empty:#FAFDFC;
+}
+/* 화이트 퍼플 — white base, lavender/violet accent */
+:root[data-theme="purple"]{
+  --bg:#FAFAFC;
+  --bg-2:#F4F2FA;
+  --card:#FFFFFF;
+  --card-2:#FEFDFF;
+  --soft:#F5F1FF;
+  --soft-2:#FBF9FE;
+  --track:#F2EFF8;
+  --line:#ECE7F3;
+  --line-2:#F2EDF8;
+  --acc-a:#AF95F1;
+  --acc-b:#8A67E1;
+  --acc-strong:#7C58DB;
+  --acc-ink:#5D3DB1;
+  --acc-soft:#F3EEFF;
+  --acc-line:#D8C9F6;
+  --acc-tint:#F7F3FF;
+  --acc-ink-2:#735CA8;
+  --glow:rgba(214,201,246,.45);
+  --glow-2:rgba(240,233,255,.55);
+  --dot:rgba(170,152,210,.18);
+  --cell:#FFFFFF;
+  --cell-line:#EEE8F7;
+  --cell-empty:#FCFBFF;
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -434,8 +434,6 @@ h1,p{margin:0}
   padding:9px 13px calc(10px + env(safe-area-inset-bottom));
   background:linear-gradient(to top,var(--bg) 62%,rgba(250,250,252,0));
 }
-:root[data-theme="lavender"] .dock{background:linear-gradient(to top,var(--bg) 62%,rgba(253,251,247,0))}
-:root[data-theme="mint"] .dock{background:linear-gradient(to top,var(--bg) 62%,rgba(248,252,251,0))}
 .dock-btn{
   height:52px;border-radius:18px;
   display:flex;align-items:center;justify-content:center;gap:6px;
