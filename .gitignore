@@ -1,0 +1,5 @@
+# 로컬 전용 미리보기 이미지 · 작업 도구 (배포 결과물에서 제외)
+preview-*.png
+tools/
+tmp/
+.DS_Store

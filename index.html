@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>채리 2027 만다라트</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAFAFC">
+<meta name="description" content="2027 목표를 9×9 만다라트 한 장으로 정리하고, 스토리·피드 이미지로 저장하는 화이트·핑크 목표 보드.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="만다라트">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="preload" as="image" href="./icons/mascot-cherry.png">
+<link rel="preload" as="image" href="./icons/mascot-dog.png">
+<link rel="preload" as="image" href="./icons/mascot-cat.png">
+<link rel="preload" as="image" href="./icons/mascot-rabbit.png">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/SUITE-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/SUITE-Bold.woff2" crossorigin>
+<link rel="stylesheet" href="./styles.css">
+<script>
+  /* 저장된 테마를 첫 화면 전에 적용해 깜빡임을 막아요 */
+  try {
+    var _s = JSON.parse(localStorage.getItem('chaerry-mandalart-v1') || 'null');
+    var _t = _s && _s.profile && _s.profile.theme;
+    if (_t === 'lavender' || _t === 'mint') document.documentElement.setAttribute('data-theme', _t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-art" id="brandMascot" aria-hidden="true"></span>
+      <div class="brand-t">
+        <h1 class="brand-name">채리 2027 만다라트</h1>
+        <p class="brand-sub">Chaerry 2027 Mandalart</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="btnSettings" aria-label="설정">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M19.4 13.4a7.7 7.7 0 0 0 0-2.8l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-2.4-1.4L14.3 2h-4l-.4 2.5a7.6 7.6 0 0 0-2.4 1.4l-2.3-1-2 3.4 2 1.5a7.7 7.7 0 0 0 0 2.8l-2 1.5 2 3.4 2.3-1a7.6 7.6 0 0 0 2.4 1.4l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.4-1.4l2.3 1 2-3.4-2-1.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <section class="hero" aria-label="2027 달성률">
+    <div class="hero-txt">
+      <span class="hero-kicker">2027 달성률</span>
+      <div class="hero-value"><b id="pctText">0</b><i>%</i></div>
+      <div class="hero-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="heroBar"><span id="barFill"></span></div>
+      <p class="hero-meta" id="heroMeta">완료 0 · 전체 72칸</p>
+    </div>
+    <div class="hero-art" id="heroMascot" aria-hidden="true"></div>
+  </section>
+
+  <div class="seg" id="segTabs" role="tablist" aria-label="보기 전환">
+    <span class="seg-thumb" id="segThumb" aria-hidden="true"></span>
+    <button class="seg-btn is-on" data-view="grid" role="tab" aria-selected="true">전체 보드</button>
+    <button class="seg-btn" data-view="focus" role="tab" aria-selected="false">집중 편집</button>
+  </div>
+
+  <main class="main">
+    <section class="view" id="viewGrid" role="tabpanel" aria-label="9×9 전체 보드">
+      <div class="board-card">
+        <div class="board-head">
+          <span class="board-kicker">2027 만다라트 보드</span>
+          <span class="board-count" id="boardCount">0 / 72</span>
+        </div>
+        <div class="board" id="board"></div>
+      </div>
+      <p class="hint"><span class="hint-dot" aria-hidden="true"></span>블록을 누르면 그 3×3 칸으로 확대돼요</p>
+      <div class="legend" aria-hidden="true">
+        <span class="lg"><i class="lg-sw lg-done"></i>달성</span>
+        <span class="lg"><i class="lg-sw lg-goal"></i>중심 목표</span>
+        <span class="lg"><i class="lg-sw lg-theme"></i>테마</span>
+      </div>
+      <div class="tip" id="tipCard">
+        <span class="tip-ic" id="tipIcon" aria-hidden="true">✓</span>
+        <p id="tipText"><b>집중 편집</b>에서 칸 오른쪽 위 동그라미를 누르면 달성으로 표시돼요.</p>
+      </div>
+    </section>
+
+    <section class="view" id="viewFocus" role="tabpanel" aria-label="3×3 집중 편집" hidden>
+      <div class="focus-top">
+        <button class="round-btn" id="btnFocusBack" aria-label="전체 보드로">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="focus-title"><span class="focus-no" id="focusNo">1</span><b id="focusName">테마</b></div>
+        <span class="focus-count" id="focusCount">0 / 8</span>
+      </div>
+
+      <div class="chips" id="chips" role="tablist" aria-label="테마 선택"></div>
+
+      <div class="focus-card">
+        <div class="focus-grid" id="focusGrid"></div>
+      </div>
+
+      <div class="goal-row">
+        <div class="goal-txt">
+          <span class="goal-kicker">중심 목표 · 칸을 누르면 수정</span>
+          <b class="goal-name" id="goalText">2027 나의 목표</b>
+        </div>
+        <button class="pill-soft" id="btnGoalEdit">수정</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock" id="dock">
+    <button class="dock-btn" id="btnTemplate">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="7.2" height="7.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.2" y="3.6" width="7.2" height="7.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.6" y="13.2" width="7.2" height="7.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.2" y="13.2" width="7.2" height="7.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>템플릿</span>
+    </button>
+    <button class="dock-btn primary" id="btnExport">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8v10.4M7.8 10.2 12 14.4l4.2-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 16.4v2.2c0 1 .8 1.6 1.7 1.6h11c.9 0 1.7-.6 1.7-1.6v-2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>이미지 저장</span>
+    </button>
+  </div>
+</div>
+
+<div id="sheetRoot" class="sheet-root"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<noscript><p style="padding:24px;font-family:sans-serif">자바스크립트를 켜야 만다라트가 열려요.</p></noscript>
+<script src="./app.js"></script>
+</body>
+</html>
