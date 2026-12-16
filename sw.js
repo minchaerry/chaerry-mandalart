@@ -1,5 +1,5 @@
 /* 채리 2027 만다라트 — service worker */
-const VERSION = 'chaerry-mandalart-v3';
+const VERSION = 'chaerry-mandalart-v4';
 const SHELL = [
   './',
   './index.html',
